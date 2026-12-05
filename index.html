@@ -120,6 +120,8 @@
   .service .lead { font-weight: 600; margin: 8px 0 0; }
   .service p { margin: 8px 0 0; }
   .service .foot { font-size: 14px; color: var(--dim); }
+  .service img.card-photo { width: 100%; border-radius: 4px; margin-top: 12px; aspect-ratio: 16 / 9; object-fit: cover; }
+  .prose img.about-photo { width: 100%; border-radius: 6px; margin: 0 0 16px; }
 
   /* ---------- field record ---------- */
   .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
@@ -183,13 +185,15 @@
 
 <header>
   <div class="wrap nav">
-    <a class="wordmark" href="#top">CW3<span>DESIGN</span> STUDIO</a>
+    <a class="wordmark" href="index.html">CW3<span>DESIGN</span> STUDIO</a>
     <nav aria-label="Site">
-      <a class="navlink" href="#top">Home</a>
-      <a class="navlink" href="#services">Services</a>
-      <a class="navlink" href="#field-record">Field record</a>
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="services.html">Services</a>
+      <a class="navlink" href="process.html">Process</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="index.html#field-record">Field record</a>
       <a class="navlink" href="https://cw3designsolutions.blogspot.com/">Blog</a>
-      <a class="btn btn-accent btn-start" href="#start">Start a project</a>
+      <a class="btn btn-accent btn-start" href="contact.html">Start a project</a>
     </nav>
   </div>
 </header>
@@ -198,7 +202,7 @@
 
   <!-- Hero -->
   <section class="hero" aria-label="Introduction" style="padding:0;">
-    <img class="hero-photo" src="assets/pdx-next.jpg" alt="The PDX Next main terminal's mass-timber ceiling under construction at Portland International Airport">
+    <img class="hero-photo" src="assets/hero-craftsman.jpg" alt="A craftsman house in Portland's Irvington neighborhood: gray shingles, brick porch piers, exposed rafter tails">
     <div class="shade"></div>
     <div class="hero-inner">
       <div class="wrap">
@@ -226,6 +230,7 @@
       <article class="service">
         <div class="s-head"><span class="s-num">01</span><h3>Permit packages</h3></div>
         <p class="lead">The wedge. A residential permit package, put together right.</p>
+        <img class="card-photo" src="assets/services-plans.jpg" alt="Close-up of a residential floor plan on paper, with room layouts and dimensions" loading="lazy">
         <p>You give an address and a description of the project. What comes back is the package: the agency with jurisdiction over that parcel identified from the address, the agency's own checklist worked through, the forms filled in, and a site plan that establishes the scope of work, where the work takes place, the site-specific details, easements, and any petitions or special requests. The plan shows where the dwelling gets water, where it gets power, and where and how it disposes of sewage, and it shows the existing surrounding buildings, how far and in what direction. If a blank cannot be filled from public records, it is marked unknown with the way to resolve it. Nothing is guessed into a form.</p>
         <p class="foot">Oregon first, Portland metro first. That is where the jurisdiction and code knowledge sits.</p>
       </article>
@@ -322,6 +327,7 @@
         <div class="rule"></div>
       </div>
       <div class="prose">
+        <img class="about-photo" src="assets/about-craftsman.jpg" alt="A two-story craftsman house with tapered porch columns on river-rock plinths">
         <p>Twenty years as a union journeyman carpenter, deck foreman on Intel D1X, PDX Next, the Ritz-Carlton Block 216, and Nike World Headquarters. The software here was built by a field guy who has stood under the work he drew, not by a software vendor selling to construction. Contractors can tell the difference. So can plan reviewers.</p>
       </div>
     </div>
@@ -378,11 +384,14 @@
     </div>
     <div class="credits">
       <p>Photo credits:</p>
-      <p>Hero and PDX Next — Photo: Port of Portland, via pdxnext.com.</p>
+      <p>Hero — Kendall House, Irvington, Portland, Oregon. Photo by Ian Poellet, CC BY-SA 4.0, via Wikimedia Commons.</p>
+      <p>PDX Next — Photo: Port of Portland, via pdxnext.com.</p>
       <p>Intel D1X — Photo: Intel D1X under construction, June 2012, via West Coast Drafting (westcoastdrafting.ca).</p>
       <p>Ritz-Carlton, Block 216 — Photo via Saint-Gobain Gypsum Trophy.</p>
       <p>Nike World Headquarters — Photo: aerial view via Outside.</p>
       <p>Lynnwood Link — Photo via ENR.</p>
+      <p>Permit packages — floor plan photo by Pixabay, via Pexels (free license).</p>
+      <p>About — craftsman house photo by Allan Ferguson, CC BY 2.0, via Wikimedia Commons.</p>
     </div>
   </div>
 </footer>

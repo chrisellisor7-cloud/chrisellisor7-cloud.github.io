@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — Cw3Design Studio</title>
+<meta name="description" content="Cw3Design Studio is a drafting and design practice in the Pacific Northwest: permit packages, plan compliance review, drafting and BIM overflow, and AI automation for small AEC firms. Fixed price, quoted before work starts.">
+<style>
+  :root {
+    --bg: #211c14;
+    --bg-deep: #171310;
+    --surface: #2b251b;
+    --surface-alt: #1a1611;
+    --text: #f0e8d5;
+    --dim: #b3a888;
+    --border: #4d4230;
+    --accent: #BF5700;
+    --accent-bright: #e07b24;
+    --accent-ink: #ffffff;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .font-display { font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  a { color: var(--accent-bright); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- header / nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(23, 19, 16, 0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-top: 8px; padding-bottom: 8px; }
+  .wordmark {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--text); text-decoration: none; margin-right: 10px; padding: 6px 0;
+  }
+  .wordmark span { color: var(--accent-bright); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+  nav a.navlink {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 14px; font-weight: 600; color: var(--text);
+    text-decoration: none; padding: 8px 10px; min-height: 40px; display: inline-flex; align-items: center;
+  }
+  nav a.navlink:hover { color: var(--accent-bright); }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: "Libre Franklin", system-ui, sans-serif; font-weight: 700;
+    border-radius: var(--radius); padding: 10px 20px; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; font-size: 16px;
+  }
+  .btn-accent { background: var(--accent); color: var(--accent-ink); }
+  .btn-accent:hover { background: var(--accent-bright); }
+  .btn-start { font-size: 14px; min-height: 40px; padding: 8px 16px; margin-left: 4px; }
+  .btn-outline { border-color: rgba(255,255,255,0.7); color: #ffffff; background: transparent; }
+  .btn-outline:hover { border-color: #ffffff; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; display: flex; align-items: flex-end;
+    min-height: 78vh; overflow: hidden; background: var(--bg-deep);
+  }
+  .hero img.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0) 100%);
+  }
+  .hero .hero-inner { position: relative; width: 100%; padding: 96px 0 32px; }
+  .kicker {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.85); margin: 0;
+  }
+  .hero h1 {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 46px; line-height: 1.1; font-weight: 800; color: #ffffff;
+    max-width: 640px; margin: 8px 0 0;
+  }
+  .hero .pitch { margin: 12px 0 0; max-width: 560px; color: rgba(255,255,255,0.92); }
+  .hero .cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 48px 0; }
+  section.alt { background: var(--surface-alt); }
+  .section-head { margin-bottom: 24px; }
+  .section-head .kicker { color: var(--accent-bright); }
+  .section-head h2 {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 30px; line-height: 1.25; font-weight: 800; margin: 4px 0 0; color: var(--text);
+  }
+  .section-head .rule { margin-top: 12px; height: 1px; background: var(--border); }
+  .lede { max-width: 640px; margin: 0 0 32px; }
+
+  /* ---------- services ---------- */
+  .service {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+  }
+  .service .s-head { display: flex; align-items: baseline; gap: 12px; }
+  .service .s-num {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px; font-weight: 600; color: var(--accent-bright);
+  }
+  .service h3 {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 20px; font-weight: 700; margin: 0; color: var(--text);
+  }
+  .service .lead { font-weight: 600; margin: 8px 0 0; }
+  .service p { margin: 8px 0 0; }
+  .service .foot { font-size: 14px; color: var(--dim); }
+  .service img.card-photo { width: 100%; border-radius: 4px; margin-top: 12px; aspect-ratio: 16 / 9; object-fit: cover; }
+  .prose img.about-photo { width: 100%; border-radius: 6px; margin: 0 0 16px; }
+
+  /* ---------- field record ---------- */
+  .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .project {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .project img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .project .p-body { padding: 20px; }
+  .project h3 {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 20px; font-weight: 700; margin: 0; color: var(--text);
+  }
+  .project .meta {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--dim); margin: 4px 0 0;
+  }
+  .project p { margin: 8px 0 0; }
+  .project .credit { font-size: 12px; color: var(--dim); margin-top: 12px; }
+
+  /* ---------- why / prose ---------- */
+  .prose { max-width: 640px; }
+  .prose p { margin: 0 0 16px; }
+
+  /* ---------- start form ---------- */
+  form.start {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; max-width: 768px;
+  }
+  form.start .row { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 16px; }
+  @media (min-width: 640px) { form.start .row.two { grid-template-columns: 1fr 1fr; } }
+  form.start label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  form.start input, form.start textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--bg); color: var(--text); padding: 8px 12px; font: inherit; min-height: 40px;
+  }
+  form.start textarea { min-height: 96px; resize: vertical; }
+  .form-note { font-size: 14px; color: var(--dim); max-width: 640px; margin: 0 0 16px; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--border); padding: 32px 0; background: var(--bg-deep); }
+  footer .f-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
+  footer .f-mark {
+    font-family: "Libre Franklin", system-ui, sans-serif; font-weight: 800; color: var(--text); margin: 0;
+  }
+  footer .f-mark span { color: var(--accent-bright); }
+  footer p { font-size: 14px; color: var(--dim); margin: 0; }
+  footer .credits { margin-top: 16px; font-size: 12px; color: var(--dim); }
+  footer .credits p { font-size: 12px; margin: 0 0 4px; }
+
+  @media (max-width: 640px) {
+    .hero { min-height: 62vh; }
+    .hero h1 { font-size: 32px; }
+    section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="index.html">CW3<span>DESIGN</span> STUDIO</a>
+    <nav aria-label="Site">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="services.html">Services</a>
+      <a class="navlink" href="process.html">Process</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="index.html#field-record">Field record</a>
+      <a class="navlink" href="https://cw3designsolutions.blogspot.com/">Blog</a>
+      <a class="btn btn-accent btn-start" href="contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Services -->
+  <section id="services" aria-label="Services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Services</p>
+        <h2>Fixed price. Quoted before work starts.</h2>
+        <div class="rule"></div>
+      </div>
+      <p class="lede">Cw3Design Studio is a drafting and design practice in the Pacific Northwest. The work is BIM, VDC, and 3D coordination, built the way mega-projects are built: model it first, find the clashes on the screen, not in the field. Four services. All of them are fixed price per project, quoted before work starts. No hourly billing.</p>
+
+      <article class="service">
+        <div class="s-head"><span class="s-num">01</span><h3>Permit packages</h3></div>
+        <p class="lead">The wedge. A residential permit package, put together right.</p>
+        <img class="card-photo" src="assets/services-plans.jpg" alt="Close-up of a residential floor plan on paper, with room layouts and dimensions" loading="lazy">
+        <p>You give an address and a description of the project. What comes back is the package: the agency with jurisdiction over that parcel identified from the address, the agency's own checklist worked through, the forms filled in, and a site plan that establishes the scope of work, where the work takes place, the site-specific details, easements, and any petitions or special requests. The plan shows where the dwelling gets water, where it gets power, and where and how it disposes of sewage, and it shows the existing surrounding buildings, how far and in what direction. If a blank cannot be filled from public records, it is marked unknown with the way to resolve it. Nothing is guessed into a form.</p>
+        <p class="foot">Oregon first, Portland metro first. That is where the jurisdiction and code knowledge sits.</p>
+      </article>
+
+      <article class="service">
+        <div class="s-head"><span class="s-num">02</span><h3>Plan compliance review</h3></div>
+        <p class="lead">You send a plan set. It comes back checked, with every gap named and the rule behind it.</p>
+        <p>This is the adaptation work: an existing design taken as far toward compliance as it can go, against the named code edition, the brief, and the site. Fully compliant adaptations are labeled as such. Partial ones are labeled with the gaps still standing. A code check that says a plan is compliant when it is not is worse than no check at all.</p>
+      </article>
+
+      <article class="service">
+        <div class="s-head"><span class="s-num">03</span><h3>Drafting and BIM overflow</h3></div>
+        <p>Capacity for firms that cannot justify another hire. Plan sets, model work, revisions, coordination. You hand over the model or the markups, you get finished work back, not a time sheet.</p>
+      </article>
+
+      <article class="service">
+        <div class="s-head"><span class="s-num">04</span><h3>AI automation for small AEC firms</h3></div>
+        <p>For firms doing the same repetitive work every week: submittal assembly, takeoff from plan sets, code lookups, drawing sets from a model. The work gets audited, the repetitive parts get built into automated steps that run on free components, and the studio maintains them on a monthly retainer. The firm keeps the automation. It is not rented back to them.</p>
+      </article>
+      <p><a class="btn btn-accent" href="contact.html">Start a project</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-wrap">
+      <p class="f-mark">CW3<span>DESIGN</span> STUDIO</p>
+      <p>Cw3Design Studio — drafting, BIM, and automation for Oregon builders. Fixed price, quoted before work starts.</p>
+      <p><a href="https://cw3designsolutions.blogspot.com/">The studio blog</a></p>
+    </div>
+    <div class="credits">
+      <p>Photo credits:</p>
+      <p>Hero — Kendall House, Irvington, Portland, Oregon. Photo by Ian Poellet, CC BY-SA 4.0, via Wikimedia Commons.</p>
+      <p>PDX Next — Photo: Port of Portland, via pdxnext.com.</p>
+      <p>Intel D1X — Photo: Intel D1X under construction, June 2012, via West Coast Drafting (westcoastdrafting.ca).</p>
+      <p>Ritz-Carlton, Block 216 — Photo via Saint-Gobain Gypsum Trophy.</p>
+      <p>Nike World Headquarters — Photo: aerial view via Outside.</p>
+      <p>Lynnwood Link — Photo via ENR.</p>
+      <p>Permit packages — floor plan photo by Pixabay, via Pexels (free license).</p>
+      <p>About — craftsman house photo by Allan Ferguson, CC BY 2.0, via Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
